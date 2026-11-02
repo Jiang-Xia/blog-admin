@@ -415,6 +415,29 @@
     min-height: 180px;
     display: flex;
     justify-content: center;
+
+    // go-captcha 的皮肤变量写死在 :root（白色），暗色模式下会和 Arco 深色弹窗割裂；
+    // 覆盖变量让验证组件跟随管理端明暗主题（明色仅统一描边，暗色整体换肤）。
+    :deep(.go-captcha) {
+      --go-captcha-theme-border-color: var(--color-border-2);
+      --go-captcha-theme-round-color: var(--color-border-2);
+    }
+
+    :deep(.go-captcha .gc-picture img) {
+      border-radius: 4px;
+    }
+  }
+
+  body[arco-theme='dark'] .behavior-modal-body {
+    :deep(.go-captcha) {
+      --go-captcha-theme-text-color: var(--color-text-2);
+      --go-captcha-theme-bg-color: transparent;
+      --go-captcha-theme-border-color: var(--color-border-2);
+      --go-captcha-theme-round-color: var(--color-border-2);
+      --go-captcha-theme-icon-color: var(--color-text-2);
+      --go-captcha-theme-default-bg-color: var(--color-fill-2);
+      --go-captcha-theme-default-hover-color: var(--color-fill-3);
+    }
   }
 
   .behavior-loading {
