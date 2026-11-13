@@ -276,7 +276,12 @@ RPG 管理端接口与后端实现文档在 **blog-server 源码授权** 后提�
 - 遵循 ESLint 和 Prettier 配置
 - 使用 TypeScript 编写代码
 - 遵循 Vue3 组合式 API 最佳实践
-- 提交信息遵循 Conventional Commits 规范
+- 提交信息遵循 Conventional Commits，**subject 用简体中文**（见 `AGENTS.md` / `admin-09-commit-message`）
+
+### Agent / AI 开发
+- **[AGENTS.md](./AGENTS.md)**：端口、联调账号、改页面流程
+- **[docs/admin-map.md](./docs/admin-map.md)**：菜单 ↔ 路由地图
+- **[docs/specs/](./docs/specs/)**：消费侧薄规格（契约以 blog-server `docs/specs` 为准）
 
 ## 📄 开源协议
 
@@ -285,6 +290,8 @@ RPG 管理端接口与后端实现文档在 **blog-server 源码授权** 后提�
 
 ## 📚 相关文档
 
+- [AGENTS.md](./AGENTS.md) - Agent 入口
+- [admin-map](./docs/admin-map.md) - 后台模块地图
 - [blog-home-nuxt README](https://github.com/Jiang-Xia/blog-home-nuxt) - 博客前台
 - [开源与合作（闭源边界 · 付费套餐）](https://jiang-xia.top/open-source)
 

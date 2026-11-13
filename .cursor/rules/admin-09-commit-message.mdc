@@ -1,0 +1,35 @@
+---
+description: blog-admin Git 提交信息（Conventional Commits + 中文 subject）
+alwaysApply: true
+---
+
+# Git 提交信息
+
+生成或建议 commit message 时遵循 **Conventional Commits**，且 **subject 用简体中文**（与 `commitlint.config.js`、工作区根 `.cursorrules` 一致）。
+
+## 格式
+
+```
+<type>(<scope>): <中文简述>
+```
+
+- **type**：`feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` `revert`
+- **scope**：可选（如 `rpg`、`system`、`content`）
+- **subject**：简体中文，无句号，50 字内
+- 多文件/跨层变更：空行后中文 `- ` 列表
+
+## 示例
+
+```
+feat(content): 文章列表增加定时发布筛选项
+fix(rpg): 修复奖池配置保存后未刷新表格
+docs: 补充 admin-map 与 AGENTS 入口
+```
+
+## 避免
+
+```
+feat: add article filter
+update pages
+feat: 修复问题。
+```
