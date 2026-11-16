@@ -13,7 +13,10 @@
   import jaJP from '@arco-design/web-vue/es/locale/lang/ja-jp';
   import GlobalSetting from '@/components/global-setting/index.vue';
   import useLocale from '@/hooks/locale';
+  import useTechSkin from '@/hooks/tech-skin';
 
+  // 科技皮肤开关只切换样式 class，不参与路由 / 权限 / 主题状态。
+  useTechSkin();
   const { currentLocale } = useLocale();
 
   const locale = computed(() => {

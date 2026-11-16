@@ -1,0 +1,170 @@
+/**
+ * 科技风皮肤（可开关、默认关闭，作用域 html.tech-skin）
+ *
+ * 与前台 blog-home-nuxt 的 --tech-* 语义对齐，便于两端日后统一色板。
+ * 定位是「一般科技感」：深青底 + 青色主色 + 细线框 + 等宽小字 + 极淡网格；
+ * 正文、表格内容、输入框不加发光 / 色差 / 扫描线，避免长时间阅读疲劳。
+ *
+ * 边界：只用运行时 CSS 变量覆盖，不改 vite.config.base.ts 的 less modifyVars
+ * —— 后者是编译期全局值，一改就无法通过开关还原。
+ */
+.tech-skin-tokens() {
+  // 前台 cyber 主题的青色主色梯度；Arco 存的是 RGB 三元组，不是 hex。
+  --tech-accent: #3ad6dd;
+  --tech-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  // 主色 1(浅) → 10(深)，整组覆盖；只改 --primary-6 会让 hover / light 态残留蓝色。
+  --arcoblue-1: 224, 248, 249;
+  --arcoblue-2: 179, 238, 240;
+  --arcoblue-3: 132, 225, 228;
+  --arcoblue-4: 86, 211, 216;
+  --arcoblue-5: 43, 192, 199;
+  --arcoblue-6: 0, 173, 181;
+  --arcoblue-7: 0, 143, 150;
+  --arcoblue-8: 0, 112, 118;
+  --arcoblue-9: 0, 81, 86;
+  --arcoblue-10: 0, 50, 54;
+
+  // --primary-N 在 :root 上已解析为 var(--arcoblue-N)，不会自动继承 body 的覆盖值，
+  // 因此这里必须直接给值；链接色同理。
+  --primary-1: 224, 248, 249;
+  --primary-2: 179, 238, 240;
+  --primary-3: 132, 225, 228;
+  --primary-4: 86, 211, 216;
+  --primary-5: 43, 192, 199;
+  --primary-6: 0, 173, 181;
+  --primary-7: 0, 143, 150;
+  --primary-8: 0, 112, 118;
+  --primary-9: 0, 81, 86;
+  --primary-10: 0, 50, 54;
+  --link-6: 0, 173, 181;
+
+  --color-primary-light-1: rgba(0, 173, 181, 0.12);
+  --color-primary-light-2: rgba(0, 173, 181, 0.22);
+  --color-primary-light-3: rgba(0, 173, 181, 0.34);
+  --color-primary-light-4: rgba(0, 173, 181, 0.46);
+
+  --color-bg-1: #071016;
+  --color-bg-2: #0b1b23;
+  --color-bg-3: #102630;
+  --color-bg-4: #15323d;
+  --color-bg-5: #1b3e4a;
+  --color-bg-popup: #102630;
+  --color-fill-1: #0a161d;
+  --color-fill-2: #0d1f28;
+  --color-fill-3: #122a34;
+  --color-fill-4: #173640;
+  --color-text-1: #e8f6f7;
+  --color-text-2: #b8d2d6;
+  --color-text-3: #84a4aa;
+  --color-text-4: #5b7b82;
+  --color-border: #24454e;
+  --color-border-1: #1e3a43;
+  --color-border-2: #24454e;
+  --color-border-3: #2e5661;
+  --color-border-4: #3f6f79;
+
+  // Arco 部分组件（表头、卡片头分隔线）直接引用 --color-neutral-N，
+  // 而非 --color-border/fill，不覆盖会出现亮色横条。
+  --color-neutral-1: #0a161d;
+  --color-neutral-2: #102630;
+  --color-neutral-3: #1c3b45;
+  --color-neutral-4: #264a55;
+  --color-neutral-5: #33606c;
+  --color-neutral-6: #4a7b86;
+  --color-neutral-7: #6d9aa3;
+  --color-neutral-8: #96bcc2;
+  --color-neutral-9: #c2dcdf;
+  --color-neutral-10: #e8f6f7;
+
+  --color-menu-light-bg: #0b1b23;
+  --color-menu-dark-bg: #071016;
+  --color-tooltip-bg: #16323c;
+  --color-mask-bg: rgba(2, 10, 14, 0.72);
+  --color-spin-layer-bg: rgba(7, 16, 22, 0.6);
+
+  // 硬朗一点，贴前台 cyber 的细线观感。
+  --border-radius-small: 1px;
+  --border-radius-medium: 2px;
+  --border-radius-large: 4px;
+}
+
+// html 上覆盖 :root 定义，body 上覆盖 body / body[arco-theme='dark'] 定义；
+// 后者权重更高，保证叠加暗黑模式时依然是这套深青色板。
+html.tech-skin {
+  .tech-skin-tokens();
+}
+
+html.tech-skin body {
+  .tech-skin-tokens();
+  background-color: var(--color-bg-1);
+}
+
+// 极淡方格只铺内容区（卡片背后），不铺满全屏，避免干扰表格与表单。
+html.tech-skin .layout-content {
+  background-image:
+    linear-gradient(rgba(90, 200, 210, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 200, 210, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.tech-skin .layout-navbar {
+  border-bottom: 1px solid var(--color-border);
+}
+
+// 卡片：细边框 + 左上/右下两个 L 角标，纯 border，不用 filter/box-shadow。
+html.tech-skin .general-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-2);
+
+  &::before,
+  &::after {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    content: '';
+  }
+
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1px solid var(--tech-accent);
+    border-left: 1px solid var(--tech-accent);
+  }
+
+  &::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 1px solid var(--tech-accent);
+    border-bottom: 1px solid var(--tech-accent);
+  }
+}
+
+// 等宽字体只给数字 / 标签 / 表头，正文与文章内容保持原系统字体。
+html.tech-skin .arco-table-th,
+html.tech-skin .arco-card-header-title,
+html.tech-skin .arco-statistic-value,
+html.tech-skin .arco-tag,
+html.tech-skin .arco-breadcrumb-item {
+  font-family: var(--tech-mono);
+  letter-spacing: 0.04em;
+}
+
+// Arco 表头把文字色写死为 rgb(var(--gray-10))，深底下会变成黑字，需显式纠正。
+html.tech-skin .arco-table-th {
+  color: var(--color-text-2);
+  background-color: var(--color-fill-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+// 尊重系统减弱动效设置，关闭皮肤引入的过渡。
+@media (prefers-reduced-motion: reduce) {
+  html.tech-skin *,
+  html.tech-skin *::before,
+  html.tech-skin *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

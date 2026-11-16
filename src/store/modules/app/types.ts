@@ -2,6 +2,7 @@ import type { RouteRecordNormalized } from 'vue-router';
 
 export interface AppState {
   theme: string;
+  techSkin: boolean;
   colorWeak: boolean;
   navbar: boolean;
   menu: boolean;

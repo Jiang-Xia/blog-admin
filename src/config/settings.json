@@ -1,5 +1,6 @@
 {
   "theme": "light",
+  "techSkin": false,
   "colorWeak": false,
   "navbar": true,
   "menu": true,

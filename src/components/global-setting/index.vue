@@ -63,6 +63,12 @@
       key: 'colorWeak',
       defaultVal: appStore.colorWeak,
     },
+    // 科技皮肤为纯样式开关，随其他设置一起临时生效。
+    {
+      name: 'settings.techSkin',
+      key: 'techSkin',
+      defaultVal: appStore.techSkin,
+    },
   ]);
 
   const cancel = () => {
