@@ -113,8 +113,8 @@ src/
 VITE_API_BASE_URL=http://localhost:5000/api/v1
 VITE_PREFIX_PATH=/x-blog
 VITE_NUXT_OPEN_ENCRYPT=false
-# 网关套件：aes（AES/RSA）| gm（SM4/SM2），须与 Nest app_gatewayCrypto 一致
-VITE_NUXT_GATEWAY_CRYPTO=aes
+# 网关套件：本仓固定 gm（Nest 须 app_gatewayCrypto=both；home 用 aes）
+VITE_NUXT_GATEWAY_CRYPTO=gm
 # 开发态加解密耗时日志（[gateway-crypto]）；生产无效
 VITE_NUXT_GATEWAY_CRYPTO_LOG=false
 VITE_ENABLE_OBFUSCATE=false
@@ -122,7 +122,7 @@ VITE_ENABLE_OBFUSCATE=false
 # VITE_CAPTCHA_MODE=slide
 ```
 
-开启 `VITE_NUXT_OPEN_ENCRYPT=true` 时，请求走 `/encrypt` 网关：每请求随机对称密钥（RSA/SM2 封装）+ 随机 IV + HMAC；客户端实现见 `src/utils/gateway-crypto/`（与 Nest / home 同构）。开发态控制台会打印请求明文 body 与解密后响应 body（Network 面板仅见信封）。排查加解密性能时把 `VITE_NUXT_GATEWAY_CRYPTO_LOG=true` 后重启 `dev`。
+开启 `VITE_NUXT_OPEN_ENCRYPT=true` 时，请求走 `/encrypt` 网关：每请求随机对称密钥（本仓 SM2 封装）+ 随机 IV + HMAC-SM3；客户端实现见 `src/utils/gateway-crypto/`（与 Nest / home 同构）。开发态控制台会打印请求明文 body 与解密后响应 body（Network 面板仅见信封）。排查加解密性能时把 `VITE_NUXT_GATEWAY_CRYPTO_LOG=true` 后重启 `dev`。
 
 生产构建开关（`.env.production`，默认开启）：
 
