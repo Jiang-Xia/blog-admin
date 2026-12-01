@@ -72,8 +72,8 @@
             </template>
           </a-input-password>
         </a-form-item>
-        <!-- 进页随机；graphic 内嵌，slide/click/rotate 点登录后弹窗 -->
-        <LoginHumanCheck ref="humanCheckRef" />
+        <!-- 进页随机；graphic 内嵌，slide/click/rotate 点登录后弹窗；authCode 须进 form model 才能通过 field 校验 -->
+        <LoginHumanCheck ref="humanCheckRef" v-model:auth-code="userInfo.authCode" />
       </template>
 
       <!-- 邮箱登录表单 -->
@@ -207,6 +207,8 @@
     password: '',
     email: loginConfig.value.rememberAccount ? loginConfig.value.email || '' : '',
     emailAuthCode: '',
+    /** 图形验证码；供 a-form field=authCode 读取，与 LoginHumanCheck 双向同步 */
+    authCode: '',
   });
 
   watchCaptchaInput(

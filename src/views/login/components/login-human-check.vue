@@ -134,8 +134,12 @@
   };
 
   const { t } = useI18n();
+  /**
+   * 与父级 a-form model.authCode 双向绑定。
+   * 子组件若只用本地 ref，父表单 field="authCode" 读不到值，会一直报「验证码必填」。
+   */
+  const authCode = defineModel<string>('authCode', { default: '' });
   const mode = ref<AdminCaptchaMode>('graphic');
-  const authCode = ref('');
   const captchaId = ref('');
   const authCodeUrl = ref('');
   const authCodeLoadError = ref(false);
